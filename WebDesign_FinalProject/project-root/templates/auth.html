@@ -22,7 +22,7 @@
                     <strong>Student:</strong> hannah.famador
                   </button>
                   <button type="button" class="btn btn-sm btn-light text-start" onclick="fillDemoLogin('lyca.juromay', 'Password123!')">
-                    <strong>Instructor:</strong> lyca.juromay
+                    <strong>Coordinator:</strong> lyca.juromay
                   </button>
                 </div>
               </div>
@@ -60,11 +60,33 @@
                   </div>
                   <button type="submit" class="btn btn-brand w-100 py-2">Sign In</button>
                 </form>
+                <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    const roleSelect = document.querySelector('#registerPane select[name="role"]');
+                    const idInput = document.querySelector('#registerPane input[name="student_number"]');
+                    const orgInput = document.querySelector('#registerPane input[name="company_name"]');
+                    if (!roleSelect || !orgInput) return;
+
+                    const idCol = idInput ? idInput.closest('.col-md-6') : null;
+                    const orgCol = orgInput.closest('.col-md-6');
+                    const orgLabel = orgCol ? orgCol.querySelector('label') : null;
+
+                    function syncRoleFields() {
+                        const isCoordinator = roleSelect.value === "FACULTY";
+                        if (idCol) idCol.style.display = isCoordinator ? "none" : "";
+                        if (orgLabel) orgLabel.textContent = isCoordinator ? "Department" : "Host Organization";
+                        orgInput.placeholder = isCoordinator ? "Computer Science Dept." : "City ICT Office";
+                    }
+
+                    roleSelect.addEventListener("change", syncRoleFields);
+                    syncRoleFields();
+                });
+                </script>
               </div>
 
               <div class="tab-pane fade" id="registerPane">
                 <h4 class="fw-bold mb-1">Create your account</h4>
-                <p class="text-muted small mb-3">Register as a Student Trainee (486-hr goal) or OJT Instructor.</p>
+                <p class="text-muted small mb-3">Register as a Student Trainee (486-hr goal) or OJT Coordinator.</p>
                 <form method="post">
                   {% csrf_token %}
                   <input type="hidden" name="action" value="register">
@@ -81,7 +103,7 @@
                       <label class="form-label small fw-semibold">Role</label>
                       <select name="role" class="form-select">
                         <option value="STUDENT">Student Trainee</option>
-                        <option value="FACULTY">OJT Instructor</option>
+                        <option value="FACULTY">OJT Coordinator</option>
                       </select>
                     </div>
                     <div class="col-md-6">
@@ -90,7 +112,7 @@
                     </div>
                     <div class="col-md-6">
                       <label class="form-label small fw-semibold">Host Organization</label>
-                      <input type="text" name="company_name" class="form-control" placeholder="USM ICT Office">
+                      <input type="text" name="company_name" class="form-control" placeholder="City ICT Office">
                     </div>
                     <div class="col-md-6">
                       <label class="form-label small fw-semibold">Password (min 8 chars)</label>
@@ -101,6 +123,28 @@
                     </div>
                   </div>
                 </form>
+                <script>
+                document.addEventListener("DOMContentLoaded", function () {
+                    const roleSelect = document.querySelector('#registerPane select[name="role"]');
+                    const idInput = document.querySelector('#registerPane input[name="student_number"]');
+                    const orgInput = document.querySelector('#registerPane input[name="company_name"]');
+                    if (!roleSelect || !orgInput) return;
+
+                    const idCol = idInput ? idInput.closest('.col-md-6') : null;
+                    const orgCol = orgInput.closest('.col-md-6');
+                    const orgLabel = orgCol ? orgCol.querySelector('label') : null;
+
+                    function syncRoleFields() {
+                        const isCoordinator = roleSelect.value === "FACULTY";
+                        if (idCol) idCol.style.display = isCoordinator ? "none" : "";
+                        if (orgLabel) orgLabel.textContent = isCoordinator ? "Department" : "Host Organization";
+                        orgInput.placeholder = isCoordinator ? "Computer Science Dept." : "City ICT Office";
+                    }
+
+                    roleSelect.addEventListener("change", syncRoleFields);
+                    syncRoleFields();
+                });
+                </script>
               </div>
             </div>
           </div>
@@ -110,6 +154,7 @@
   </div>
 </div>
 {% endblock %}
+
 
 
 
