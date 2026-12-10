@@ -1,0 +1,113 @@
+﻿{% extends "base.html" %}
+{% block title %}Sign In or Register — OJTFlow{% endblock %}
+{% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-lg-10">
+      <div class="saas-card-elevated p-3 p-md-4">
+        <div class="row g-4 align-items-stretch">
+          <div class="col-lg-5 d-none d-lg-flex">
+            <div class="auth-side-panel p-4 d-flex flex-column justify-content-between w-100">
+              <div>
+                <span class="badge bg-white text-dark mb-3">Role-Based Access Control</span>
+                <h3 class="fw-bold mb-3">One portal for trainees and OJT instructors.</h3>
+                <p class="small opacity-75">
+                  Sign in to access your dedicated dashboard. Student Trainees log hours and upload weekly PDFs; OJT Instructors verify logs and evaluate milestones.
+                </p>
+              </div>
+              <div class="p-3 rounded-3" style="background: rgba(255,255,255,0.12);">
+                <div class="small fw-semibold mb-2"><i class="bi bi-lightning-charge-fill me-1"></i> Quick Demo Accounts</div>
+                <div class="d-grid gap-2">
+                  <button type="button" class="btn btn-sm btn-light text-start" onclick="fillDemoLogin('hannah.famador', 'Password123!')">
+                    <strong>Student:</strong> hannah.famador
+                  </button>
+                  <button type="button" class="btn btn-sm btn-light text-start" onclick="fillDemoLogin('lyca.juromay', 'Password123!')">
+                    <strong>Instructor:</strong> lyca.juromay
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-7 p-2 p-md-3">
+            {% for message in messages %}
+              <div class="alert alert-danger py-2 small"><i class="bi bi-exclamation-triangle me-1"></i> {{ message }}</div>
+            {% endfor %}
+
+            <ul class="nav nav-pills mb-4" id="authTabs" role="tablist">
+              <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="login-tab" data-bs-toggle="pill" data-bs-target="#loginPane" type="button">Sign In</button>
+              </li>
+              <li class="nav-item" role="presentation">
+                <button class="nav-link" id="register-tab" data-bs-toggle="pill" data-bs-target="#registerPane" type="button">Create Account</button>
+              </li>
+            </ul>
+
+            <div class="tab-content">
+              <div class="tab-pane fade show active" id="loginPane">
+                <h4 class="fw-bold mb-1">Welcome back</h4>
+                <p class="text-muted small mb-4">Enter your credentials to open your OJTFlow workspace.</p>
+                <form method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="login">
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Username</label>
+                    <input type="text" id="loginUsernameInput" name="username" class="form-control" placeholder="e.g. hannah.famador or lyca.juromay" required>
+                  </div>
+                  <div class="mb-4">
+                    <label class="form-label small fw-semibold">Password</label>
+                    <input type="password" id="loginPasswordInput" name="password" class="form-control" placeholder="••••••••" required>
+                  </div>
+                  <button type="submit" class="btn btn-brand w-100 py-2">Sign In to Workspace</button>
+                </form>
+              </div>
+
+              <div class="tab-pane fade" id="registerPane">
+                <h4 class="fw-bold mb-1">Create your account</h4>
+                <p class="text-muted small mb-3">Register as a Student Trainee (486-hr goal) or OJT Instructor.</p>
+                <form method="post">
+                  {% csrf_token %}
+                  <input type="hidden" name="action" value="register">
+                  <div class="row g-3">
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Full Name</label>
+                      <input type="text" name="full_name" class="form-control" placeholder="Hannah Kaye S. Famador" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Username</label>
+                      <input type="text" name="username" class="form-control" placeholder="hannah.famador" required>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Role</label>
+                      <select name="role" class="form-select">
+                        <option value="STUDENT">Student Trainee</option>
+                        <option value="FACULTY">OJT Instructor</option>
+                      </select>
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Student ID Number</label>
+                      <input type="text" name="student_number" class="form-control" placeholder="2023-00412">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Host Organization</label>
+                      <input type="text" name="company_name" class="form-control" placeholder="USM ICT Office">
+                    </div>
+                    <div class="col-md-6">
+                      <label class="form-label small fw-semibold">Password (min 8 chars)</label>
+                      <input type="password" name="password" class="form-control" placeholder="••••••••" minlength="8" required>
+                    </div>
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-brand w-100 py-2">Create Account</button>
+                    </div>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+

@@ -1,0 +1,278 @@
+﻿{% extends "base.html" %}
+{% block title %}OJTFlow — Enterprise Internship & Capstone Tracking Platform{% endblock %}
+{% block content %}
+
+<!-- HERO SECTION -->
+<section class="hero-mesh border-bottom">
+  <div class="container">
+    <div class="row align-items-center g-5">
+      <div class="col-lg-6">
+        <div class="d-inline-flex align-items-center gap-2 rounded-pill px-3 py-1 mb-3 border small fw-medium" style="background: var(--bg-surface);">
+          <span class="badge rounded-pill bg-success">LIVE</span>
+          <span>4BSCS Practicum &amp; Capstone Management Suite</span>
+        </div>
+
+        <h1 class="hero-display-title mb-3">
+          Your OJT journey, <span class="gradient-text">organized and on track.</span>
+        </h1>
+
+        <p class="text-muted mb-4" style="font-size: 0.98rem; line-height: 1.65; max-width: 540px;">
+          A centralized platform for managing internship hours, daily progress logs, weekly report submissions, and supervisor evaluations. Keep track of every milestone and stay updated throughout your internship — all in one place.
+        </p>
+
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <a href="/auth/" class="btn btn-brand px-4 py-2 rounded-3 shadow-sm">
+            Launch Live Workspace <i class="bi bi-arrow-right ms-1"></i>
+          </a>
+          <a href="#roles" class="btn btn-outline-secondary px-4 py-2 rounded-3">
+            Preview Workspaces
+          </a>
+        </div>
+      </div>
+
+      <!-- OPTION 1: INTERACTIVE LIVE SHIFT & PROGRESS RING WIDGET -->
+      <div class="col-lg-6">
+        <div class="hero-glass-widget p-4 p-md-5">
+          <div class="hero-widget-glow"></div>
+
+          <div class="d-flex flex-column flex-sm-row align-items-center gap-4 position-relative">
+            <!-- SVG Completion Ring -->
+            <div class="hero-ring-wrap">
+              <svg class="hero-ring-svg" viewBox="0 0 140 140">
+                <defs>
+                  <linearGradient id="heroRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#4f46e5" />
+                    <stop offset="55%" stop-color="#0284c7" />
+                    <stop offset="100%" stop-color="#10b981" />
+                  </linearGradient>
+                </defs>
+                <circle class="hero-ring-track" cx="70" cy="70" r="60" />
+                <circle class="hero-ring-progress" id="heroRingArc" cx="70" cy="70" r="60" />
+              </svg>
+              <div class="hero-ring-center text-center">
+                <span class="fs-3 lh-1" id="heroRingPct" style="font-family: 'Outfit', sans-serif; font-weight: 800;">64.2%</span>
+                <span class="text-muted mt-1" style="font-size: 0.72rem; font-weight: 600;">486-Hr Goal</span>
+              </div>
+            </div>
+
+            <!-- Interactive Shift Timer Control -->
+            <div class="flex-grow-1 w-100 text-center text-sm-start">
+              <div class="d-flex align-items-center justify-content-center justify-content-sm-start gap-2 mb-2">
+                <span class="small text-uppercase text-muted fw-bold" style="letter-spacing: 0.08em;">Shift Timer</span>
+                <span id="heroDemoStatusBadge" class="badge rounded-pill text-bg-success px-2.5 py-1">
+                  <i class="bi bi-record-circle me-1"></i>On Shift
+                </span>
+              </div>
+
+              <div class="hero-timer-digits mb-1" id="heroDemoTimer">04 : 18 : 22</div>
+              <div class="small text-muted mb-3" id="heroDemoSubtext">312.0 approved hrs &bull; 174.0 hrs remaining</div>
+
+              <button type="button" id="heroDemoShiftBtn" class="btn btn-danger btn-sm px-3 py-2 rounded-3 fw-semibold w-100">
+                <i class="bi bi-stop-circle me-1"></i> End Shift Demo
+              </button>
+            </div>
+          </div>
+
+          <hr class="my-4 opacity-25">
+
+          <!-- Bottom Status Strip -->
+          <div class="row g-2 position-relative">
+            <div class="col-sm-6">
+              <div class="hero-widget-pill d-flex align-items-center gap-2">
+                <i class="bi bi-check-circle-fill text-success"></i>
+                <span class="fw-medium">Daily Logs Synced</span>
+              </div>
+            </div>
+            <div class="col-sm-6">
+              <div class="hero-widget-pill d-flex align-items-center gap-2">
+                <i class="bi bi-file-earmark-check-fill text-primary"></i>
+                <span class="fw-medium">DTR Export Ready (PDF/CSV)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BENTO FEATURE GRID -->
+<section id="features" class="py-5">
+  <div class="container py-lg-3">
+    <div class="text-center mx-auto mb-5" style="max-width: 650px;">
+      <span class="badge rounded-pill px-3 py-1 mb-2 border" style="background: var(--brand-soft); color: var(--brand-primary);">Platform Capabilities</span>
+      <h2 class="fw-bold">Engineered for real-time accountability</h2>
+      <p class="text-muted">Every workflow—from clock-in timestamps to instructor sign-offs—is backed by relational integrity and asynchronous updates.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="bento-card h-100">
+          <div class="icon-box mb-3"><i class="bi bi-stopwatch-fill"></i></div>
+          <h5 class="fw-bold">Live Shift Clock-In / Clock-Out</h5>
+          <p class="text-muted small mb-0">Start and end shifts with a live ticking timer. Timestamps post asynchronously without refreshing the page.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="bento-card h-100">
+          <div class="icon-box mb-3"><i class="bi bi-file-earmark-lock2-fill"></i></div>
+          <h5 class="fw-bold">Hardened PDF Report Vault</h5>
+          <p class="text-muted small mb-0">Dual-layer upload validation checks file size (&le;5 MB), MIME type, and raw binary <code>%PDF-</code> magic headers before storage.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="bento-card h-100">
+          <div class="icon-box mb-3"><i class="bi bi-funnel-fill"></i></div>
+          <h5 class="fw-bold">Instant Risk Filtering</h5>
+          <p class="text-muted small mb-0">Instructors filter trainees across On-Track, Needs-Attention, and At-Risk tiers while inspecting site supervisors in one click.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="bento-card h-100">
+          <div class="icon-box mb-3"><i class="bi bi-file-earmark-pdf-fill"></i></div>
+          <h5 class="fw-bold">Automated ReportLab DTR Engine</h5>
+          <p class="text-muted small mb-0">Generate official, print-ready PDF progress summaries or CSV spreadsheets dynamically from verified records.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="bento-card h-100">
+          <div class="icon-box mb-3"><i class="bi bi-shield-lock-fill"></i></div>
+          <h5 class="fw-bold">Role-Based Access Security</h5>
+          <p class="text-muted small mb-0">Custom middleware enforces strict role boundaries, password hashing, CSRF protection, and XSS DOM escaping.</p>
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-4">
+        <div class="bento-card h-100">
+          <div class="icon-box mb-3"><i class="bi bi-pie-chart-fill"></i></div>
+          <h5 class="fw-bold">Dynamic Progress Analytics</h5>
+          <p class="text-muted small mb-0">Interactive stacked bar charts and cohort risk doughnut visualizations update dynamically from live API endpoints.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DUAL ROLE WORKSPACE SHOWCASE -->
+<section id="roles" class="py-5 border-top">
+  <div class="container py-lg-3">
+    <div class="text-center mx-auto mb-5" style="max-width: 620px;">
+      <h2 class="fw-bold">Two dedicated portals, one unified system</h2>
+      <p class="text-muted">Tailored interfaces for both student trainees and practicum instructors.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="role-showcase-card h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge rounded-pill text-bg-primary px-3 py-2">Role 1 • Student Trainee</span>
+            <i class="bi bi-mortarboard fs-4 text-primary"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Trainee Daily Workspace</h4>
+          <p class="text-muted small mb-4">Designed for speed on desktop or mobile while working on-site at host organizations.</p>
+          <ul class="list-unstyled small d-grid gap-2 mb-4">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Track approved vs. pending hours toward the <strong>486.0-hour</strong> requirement</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Submit daily accomplishment narratives and delete unapproved drafts inline</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Upload weekly PDF reports and download official DTR clearance sheets</li>
+          </ul>
+          <a href="/auth/" class="btn btn-outline-primary w-100">Sign In as Student Demo <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="role-showcase-card h-100">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <span class="badge rounded-pill text-bg-success px-3 py-2">Role 2 • OJT Instructor</span>
+            <i class="bi bi-person-workspace fs-4 text-success"></i>
+          </div>
+          <h4 class="fw-bold mb-2">Instructor Cohort Command Center</h4>
+          <p class="text-muted small mb-4">Complete oversight across 25 assigned trainees, pending approvals, and milestone grading.</p>
+          <ul class="list-unstyled small d-grid gap-2 mb-4">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Approve or reject pending student logs asynchronously in one click</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Inspect host company supervisors and locations via quick-action menus</li>
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i> Record Midterm and Final milestone scores (0–100) with feedback</li>
+          </ul>
+          <a href="/auth/" class="btn btn-outline-success w-100">Sign In as Instructor Demo <i class="bi bi-arrow-right ms-1"></i></a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ SECTION -->
+<section id="architecture" class="py-5 border-top">
+  <div class="container py-lg-3">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <div class="text-center mb-4">
+          <span class="badge rounded-pill px-3 py-1 mb-2 border" style="background: var(--brand-soft); color: var(--brand-primary);">FAQ</span>
+          <h3 class="fw-bold">Frequently Asked Questions</h3>
+        </div>
+        <div class="accordion" id="landingFaq">
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq1">
+                How are student OJT hours calculated and verified?
+              </button>
+            </h2>
+            <div id="faq1" class="accordion-collapse collapse show" data-bs-parent="#landingFaq">
+              <div class="accordion-body small text-muted">
+                Students log daily shifts and task summaries which enter a <code>PENDING</code> state. Only logs explicitly approved by an authenticated OJT Instructor aggregate toward the 486.0-hour completion bar and official DTR export.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq2">
+                How does the system prevent invalid or spoofed file uploads?
+              </button>
+            </h2>
+            <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#landingFaq">
+              <div class="accordion-body small text-muted">
+                The upload endpoint validates file size (&le;5 MB), checks the <code>application/pdf</code> MIME type, and reads the first 5 raw bytes of the uploaded stream to confirm the <code>%PDF-</code> signature header.
+              </div>
+            </div>
+          </div>
+
+          <div class="accordion-item">
+            <h2 class="accordion-header">
+              <button class="accordion-button collapsed fw-semibold" type="button" data-bs-toggle="collapse" data-bs-target="#faq3">
+                Can I test both Student and Instructor roles right away?
+              </button>
+            </h2>
+            <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#landingFaq">
+              <div class="accordion-body small text-muted">
+                Yes—click <strong>Launch Live Workspace</strong>, select either the pre-seeded Student (<code>hannah.famador</code>) or Instructor (<code>lyca.juromay</code>) demo button, and sign in immediately.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOTTOM CTA BANNER -->
+<section class="py-5">
+  <div class="container">
+    <div class="cta-banner p-4 p-md-5 text-center shadow">
+      <h2 class="fw-bold mb-2">Ready to streamline practicum tracking?</h2>
+      <p class="opacity-75 mx-auto mb-4" style="max-width: 540px;">
+        Open the OJTFlow portal to test live shift logging, instructor cohort approvals, and automated ReportLab PDF generation.
+      </p>
+      <a href="/auth/" class="btn btn-light fw-semibold px-4 py-2 text-primary">
+        Open OJTFlow Portal <i class="bi bi-arrow-right ms-1"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
+
+
+
