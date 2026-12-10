@@ -89,11 +89,11 @@ class Command(BaseCommand):
             ("angelica.reyes", "Angelica Mae C. Reyes", "2023-00414", 344, 1),
             ("joshua.ramos", "Joshua Emmanuel D. Ramos", "2023-00415", 296, 1),
             ("patricia.garcia", "Patricia Anne L. Garcia", "2023-00416", 384, 0),
-            ("christian.mendoza", "Christian Jay R. Mendoza", "2023-00417", 240, 2),
+            ("christian.mendoza", "Christian Jay R. Mendoza", "2023-00417", 144, 1),
             ("nicole.fernandez", "Nicole Claire S. Fernandez", "2023-00418", 352, 1),
             ("kevin.torres", "Kevin Patrick G. Torres", "2023-00419", 328, 0),
             ("camille.villanueva", "Camille Joy T. Villanueva", "2023-00420", 376, 1),
-            ("daniel.bautista", "Daniel Vincent M. Bautista", "2023-00421", 208, 2),
+            ("daniel.bautista", "Daniel Vincent M. Bautista", "2023-00421", 112, 1),
             ("kyla.navarro", "Kyla Denise P. Navarro", "2023-00422", 336, 0),
             ("rafael.aquino", "Rafael Miguel A. Aquino", "2023-00423", 320, 1),
             ("jasmine.castillo", "Jasmine Kate E. Castillo", "2023-00424", 368, 0),
@@ -101,7 +101,7 @@ class Command(BaseCommand):
             ("bianca.morales", "Bianca Sofia N. Morales", "2023-00426", 344, 1),
             ("jerome.cruz", "Jerome Benedict F. Cruz", "2023-00427", 312, 0),
             ("danica.salazar", "Danica Rose H. Salazar", "2023-00428", 352, 1),
-            ("paolo.domingo", "Paolo Gabriel K. Domingo", "2023-00429", 224, 2),
+            ("paolo.domingo", "Paolo Gabriel K. Domingo", "2023-00429", 128, 0),
             ("shaira.tolentino", "Shaira Mae O. Tolentino", "2023-00430", 360, 0),
             ("vincent.pascual", "Vincent Lloyd Q. Pascual", "2023-00431", 328, 1),
             ("alyssa.soriano", "Alyssa Nicole W. Soriano", "2023-00432", 384, 0),
@@ -216,3 +216,4 @@ class Command(BaseCommand):
                 f"Seeded Instructor {instructor.full_name} ({instructor.username}) and {StudentProfile.objects.count()} trainees (8.00-hr weekday logs)."
             )
         )
+
