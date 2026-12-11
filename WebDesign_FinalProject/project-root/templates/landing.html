@@ -1,20 +1,21 @@
 ﻿{% extends "base.html" %}
-{% block title %}OJTFlow — Enterprise Internship & Capstone Tracking Platform  <!-- Two-Column Architecture & Tech Stack Section -->
+{% block title %}OJTFlow — Enterprise Internship & Capstone Tracking Platform    <!-- Two-Column Architecture & Tech Stack Section -->
   <style>
     .minimal-glass-card {
-      background: rgba(30, 41, 59, 0.45);
+      background: rgba(30, 41, 59, 0.42);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(148, 163, 184, 0.14);
       border-radius: 1rem;
-      transition: border-color 0.2s ease, background-color 0.2s ease;
+      transition: border-color 0.2s ease, transform 0.2s ease;
     }
     [data-bs-theme="light"] .minimal-glass-card {
-      background: rgba(255, 255, 255, 0.78);
+      background: rgba(255, 255, 255, 0.82);
       border: 1px solid rgba(15, 23, 42, 0.08);
     }
     .minimal-glass-card:hover {
-      border-color: rgba(148, 163, 184, 0.32);
+      border-color: rgba(56, 189, 248, 0.35);
+      transform: translateY(-2px);
     }
     .minimal-kicker {
       font-size: 0.72rem;
@@ -24,10 +25,10 @@
       color: #94a3b8;
     }
     .minimal-stack-chip {
-      background: rgba(15, 23, 42, 0.4);
+      background: rgba(15, 23, 42, 0.45);
       border: 1px solid rgba(148, 163, 184, 0.16);
       border-radius: 0.5rem;
-      padding: 0.42rem 0.75rem;
+      padding: 0.4rem 0.72rem;
       font-size: 0.8rem;
       font-weight: 500;
       display: inline-flex;
@@ -49,9 +50,8 @@
     }
   </style>
 
-  <section class="container py-4 mb-5">
+  <div class="container py-4 mb-5">
     <div class="row g-4 align-items-stretch">
-      <!-- Left Side: Technology Stack -->
       <div class="col-lg-6">
         <div class="minimal-glass-card p-4 h-100">
           <div class="minimal-kicker mb-2">Technology Stack</div>
@@ -68,7 +68,6 @@
         </div>
       </div>
 
-      <!-- Right Side: Core System Highlights -->
       <div class="col-lg-6">
         <div class="minimal-glass-card p-4 h-100">
           <div class="minimal-kicker mb-2">System Architecture</div>
@@ -90,7 +89,8 @@
         </div>
       </div>
     </div>
-  </section>
+  </div>
+
 {% endblock %}
 {% block content %}
 
@@ -364,42 +364,100 @@
   </div>
 </section>
 
-  <!-- Two-Column Architecture & Tech Stack Section -->
-  <section class="py-4 mb-4">
+    <!-- Two-Column Architecture & Tech Stack Section -->
+  <style>
+    .minimal-glass-card {
+      background: rgba(30, 41, 59, 0.42);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(148, 163, 184, 0.14);
+      border-radius: 1rem;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    [data-bs-theme="light"] .minimal-glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      border: 1px solid rgba(15, 23, 42, 0.08);
+    }
+    .minimal-glass-card:hover {
+      border-color: rgba(56, 189, 248, 0.35);
+      transform: translateY(-2px);
+    }
+    .minimal-kicker {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+    .minimal-stack-chip {
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid rgba(148, 163, 184, 0.16);
+      border-radius: 0.5rem;
+      padding: 0.4rem 0.72rem;
+      font-size: 0.8rem;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    [data-bs-theme="light"] .minimal-stack-chip {
+      background: rgba(248, 250, 252, 0.9);
+      border-color: rgba(15, 23, 42, 0.1);
+    }
+    .minimal-spec-row {
+      padding: 0.55rem 0;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+      font-size: 0.84rem;
+    }
+    .minimal-spec-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+  </style>
+
+  <div class="container py-4 mb-5">
     <div class="row g-4 align-items-stretch">
-      <!-- Left Side: Technology Stack -->
       <div class="col-lg-6">
-        <div class="saas-card p-4 h-100">
-          <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary px-3 py-1 small mb-2">Technology Stack</span>
-          <h5 class="fw-bold mb-2">Built with Modern Full-Stack Tools</h5>
-          <p class="text-muted small mb-3">Engineered for reliable hour tracking, secure PDF verification, and real-time analytics.</p>
+        <div class="minimal-glass-card p-4 h-100">
+          <div class="minimal-kicker mb-2">Technology Stack</div>
+          <h6 class="fw-semibold mb-2">Built with Modern Full-Stack Tools</h6>
+          <p class="text-muted small mb-4">Reliable backend architecture paired with clean, responsive client interactions.</p>
           <div class="d-flex flex-wrap gap-2">
-            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-filetype-py text-info me-1"></i> Python &amp; Django</span>
-            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-database-fill text-success me-1"></i> MySQL / TiDB Cloud</span>
-            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-bootstrap-fill text-primary me-1"></i> Bootstrap 5</span>
-            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-filetype-js text-warning me-1"></i> ES6+ JavaScript &amp; AJAX</span>
-            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-bar-chart-fill text-info me-1"></i> Chart.js</span>
-            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> ReportLab PDF</span>
+            <span class="minimal-stack-chip"><i class="bi bi-filetype-py text-info"></i> Python &amp; Django</span>
+            <span class="minimal-stack-chip"><i class="bi bi-database text-success"></i> MySQL / TiDB</span>
+            <span class="minimal-stack-chip"><i class="bi bi-bootstrap text-primary"></i> Bootstrap 5</span>
+            <span class="minimal-stack-chip"><i class="bi bi-filetype-js text-warning"></i> ES6+ &amp; AJAX</span>
+            <span class="minimal-stack-chip"><i class="bi bi-bar-chart text-info"></i> Chart.js</span>
+            <span class="minimal-stack-chip"><i class="bi bi-file-earmark-pdf text-danger"></i> ReportLab</span>
           </div>
         </div>
       </div>
 
-      <!-- Right Side: Core System Highlights -->
       <div class="col-lg-6">
-        <div class="saas-card p-4 h-100">
-          <span class="badge rounded-pill text-bg-success bg-opacity-10 text-success px-3 py-1 small mb-2">System Architecture</span>
-          <h5 class="fw-bold mb-2">Core Technical Highlights</h5>
-          <ul class="list-unstyled small text-muted mb-0 d-grid gap-2">
-            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Automated 486-Hour Tracking:</strong> Real-time ORM hour aggregation and completion progress bars.</li>
-            <li><i class="bi bi-shield-lock-fill text-primary me-2"></i><strong>Secure PDF Validation:</strong> Strict MIME-type verification and file-size limits for weekly reports.</li>
-            <li><i class="bi bi-funnel-fill text-warning me-2"></i><strong>Live Risk-Status Analytics:</strong> Instant AJAX cohort filtering across On Track, Attention, and At Risk tiers.</li>
-          </ul>
+        <div class="minimal-glass-card p-4 h-100">
+          <div class="minimal-kicker mb-2">System Architecture</div>
+          <h6 class="fw-semibold mb-3">Core Technical Highlights</h6>
+          <div>
+            <div class="minimal-spec-row d-flex justify-content-between align-items-baseline gap-3">
+              <span class="fw-medium">486-Hour Tracking</span>
+              <span class="text-muted text-end">Real-time ORM hour aggregation</span>
+            </div>
+            <div class="minimal-spec-row d-flex justify-content-between align-items-baseline gap-3">
+              <span class="fw-medium">PDF Verification</span>
+              <span class="text-muted text-end">Strict MIME-type &amp; size checks</span>
+            </div>
+            <div class="minimal-spec-row d-flex justify-content-between align-items-baseline gap-3">
+              <span class="fw-medium">Cohort Filtering</span>
+              <span class="text-muted text-end">Live AJAX risk-status queries</span>
+            </div>
+          </div>
         </div>
       </div>
     </div>
-  </section>
+  </div>
 
 {% endblock %}
+
 
 
 
