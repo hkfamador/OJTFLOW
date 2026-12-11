@@ -1,5 +1,40 @@
 ﻿{% extends "base.html" %}
-{% block title %}OJTFlow — Enterprise Internship & Capstone Tracking Platform{% endblock %}
+{% block title %}OJTFlow — Enterprise Internship & Capstone Tracking Platform  <!-- Two-Column Architecture & Tech Stack Section -->
+  <section class="py-4 mb-4">
+    <div class="row g-4 align-items-stretch">
+      <!-- Left Side: Technology Stack -->
+      <div class="col-lg-6">
+        <div class="saas-card p-4 h-100">
+          <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary px-3 py-1 small mb-2">Technology Stack</span>
+          <h5 class="fw-bold mb-2">Built with Modern Full-Stack Tools</h5>
+          <p class="text-muted small mb-3">Engineered for reliable hour tracking, secure PDF verification, and real-time analytics.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-filetype-py text-info me-1"></i> Python &amp; Django</span>
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-database-fill text-success me-1"></i> MySQL / TiDB Cloud</span>
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-bootstrap-fill text-primary me-1"></i> Bootstrap 5</span>
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-filetype-js text-warning me-1"></i> ES6+ JavaScript &amp; AJAX</span>
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-bar-chart-fill text-info me-1"></i> Chart.js</span>
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> ReportLab PDF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Core System Highlights -->
+      <div class="col-lg-6">
+        <div class="saas-card p-4 h-100">
+          <span class="badge rounded-pill text-bg-success bg-opacity-10 text-success px-3 py-1 small mb-2">System Architecture</span>
+          <h5 class="fw-bold mb-2">Core Technical Highlights</h5>
+          <ul class="list-unstyled small text-muted mb-0 d-grid gap-2">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Automated 486-Hour Tracking:</strong> Real-time ORM hour aggregation and completion progress bars.</li>
+            <li><i class="bi bi-shield-lock-fill text-primary me-2"></i><strong>Secure PDF Validation:</strong> Strict MIME-type verification and file-size limits for weekly reports.</li>
+            <li><i class="bi bi-funnel-fill text-warning me-2"></i><strong>Live Risk-Status Analytics:</strong> Instant AJAX cohort filtering across On Track, Attention, and At Risk tiers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+{% endblock %}
 {% block content %}
 
 <!-- HERO SECTION -->
@@ -272,7 +307,43 @@
   </div>
 </section>
 
+  <!-- Two-Column Architecture & Tech Stack Section -->
+  <section class="py-4 mb-4">
+    <div class="row g-4 align-items-stretch">
+      <!-- Left Side: Technology Stack -->
+      <div class="col-lg-6">
+        <div class="saas-card p-4 h-100">
+          <span class="badge rounded-pill text-bg-primary bg-opacity-10 text-primary px-3 py-1 small mb-2">Technology Stack</span>
+          <h5 class="fw-bold mb-2">Built with Modern Full-Stack Tools</h5>
+          <p class="text-muted small mb-3">Engineered for reliable hour tracking, secure PDF verification, and real-time analytics.</p>
+          <div class="d-flex flex-wrap gap-2">
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-filetype-py text-info me-1"></i> Python &amp; Django</span>
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-database-fill text-success me-1"></i> MySQL / TiDB Cloud</span>
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-bootstrap-fill text-primary me-1"></i> Bootstrap 5</span>
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-filetype-js text-warning me-1"></i> ES6+ JavaScript &amp; AJAX</span>
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-bar-chart-fill text-info me-1"></i> Chart.js</span>
+            <span class="badge border px-3 py-2 fw-medium"><i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i> ReportLab PDF</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Side: Core System Highlights -->
+      <div class="col-lg-6">
+        <div class="saas-card p-4 h-100">
+          <span class="badge rounded-pill text-bg-success bg-opacity-10 text-success px-3 py-1 small mb-2">System Architecture</span>
+          <h5 class="fw-bold mb-2">Core Technical Highlights</h5>
+          <ul class="list-unstyled small text-muted mb-0 d-grid gap-2">
+            <li><i class="bi bi-check-circle-fill text-success me-2"></i><strong>Automated 486-Hour Tracking:</strong> Real-time ORM hour aggregation and completion progress bars.</li>
+            <li><i class="bi bi-shield-lock-fill text-primary me-2"></i><strong>Secure PDF Validation:</strong> Strict MIME-type verification and file-size limits for weekly reports.</li>
+            <li><i class="bi bi-funnel-fill text-warning me-2"></i><strong>Live Risk-Status Analytics:</strong> Instant AJAX cohort filtering across On Track, Attention, and At Risk tiers.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
 {% endblock %}
+
 
 
 
