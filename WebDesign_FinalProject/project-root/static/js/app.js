@@ -35,7 +35,7 @@ function applyTheme(theme) {
 }
 
 (function () {
-  const saved = localStorage.getItem("ojt-theme") || "light";
+  const saved = localStorage.getItem("ojt-theme") || "dark";
   applyTheme(saved);
 })();
 
@@ -56,7 +56,7 @@ function openOrgDetailsModal(studentId) {
 }
 
 document.addEventListener("DOMContentLoaded", () => {
-  applyTheme(localStorage.getItem("ojt-theme") || "light");
+  applyTheme(localStorage.getItem("ojt-theme") || "dark");
 
   const themeBtn = document.getElementById("themeToggleBtn");
   if (themeBtn) {
@@ -312,7 +312,21 @@ document.addEventListener("DOMContentLoaded", () => {
       });
     });
 
-    document.getElementById("studentSearchInput")?.addEventListener("input", loadFacultyRoster);
+    const searchInputEl = document.getElementById("studentSearchInput");
+    if (searchInputEl) {
+      let searchDebounce = null;
+      searchInputEl.addEventListener("keydown", (e) => {
+        if (e.key === "Enter") {
+          e.preventDefault();
+          loadFacultyRoster();
+        }
+      });
+      searchInputEl.addEventListener("input", () => {
+        clearTimeout(searchDebounce);
+        searchDebounce = setTimeout(loadFacultyRoster, 220);
+      });
+      searchInputEl.addEventListener("search", loadFacultyRoster);
+    }
     loadFacultyRoster();
   }
 
@@ -576,3 +590,5 @@ document.addEventListener("DOMContentLoaded", () => {
     revealTargets.forEach((el) => el.classList.add("is-visible"));
   }
 });
+
+

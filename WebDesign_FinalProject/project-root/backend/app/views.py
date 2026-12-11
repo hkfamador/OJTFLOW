@@ -284,7 +284,7 @@ def api_faculty_students(request):
     qs = StudentProfile.objects.select_related("user", "organization").all().order_by("user__full_name")
     if query:
         qs = qs.filter(
-            Q(user__full_name__icontains=query)
+            Q(user__full_name__icontains=query) | Q(user__username__icontains=query)
             | Q(student_number__icontains=query)
             | Q(organization__name__icontains=query)
             | Q(organization__supervisor_name__icontains=query)
@@ -385,4 +385,5 @@ def export_report_view(request, fmt):
     if fmt == "csv":
         return export_student_dtr_csv(profile)
     return export_student_dtr_pdf(profile)
+
 

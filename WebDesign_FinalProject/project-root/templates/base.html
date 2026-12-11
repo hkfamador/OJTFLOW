@@ -1,6 +1,6 @@
 ﻿{% load static %}
 <!DOCTYPE html>
-<html lang="en" data-bs-theme="light">
+<html lang="en" data-bs-theme="dark">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -50,7 +50,7 @@
 
         <div class="d-flex align-items-center gap-2 mt-2 mt-lg-0">
           <button id="themeToggleBtn" type="button" class="btn btn-sm btn-outline-secondary rounded-pill px-3" title="Switch Light / Dark Mode">
-            <i id="themeIcon" class="bi bi-moon-stars-fill"></i>
+            <i id="themeIcon" class="bi bi-sun-fill text-warning"></i>
           </button>
           {% if user.is_authenticated %}
             <div class="d-flex align-items-center gap-2 px-2 py-1 rounded-pill border small">
@@ -153,6 +153,7 @@
   <script src="{% static 'js/app.js' %}"></script>
 </body>
 </html>
+
 
 
 
